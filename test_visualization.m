@@ -6,7 +6,7 @@ function [] = test_visualization(pts)
         hold on;
         visualize_sub(pts(k));   % your existing function, one point at a time
         xlim([-5,5])
-        ylim([-5,5])
+        ylim([-2,0])
         drawnow;
         pause(0.1);           % playback speed
     end

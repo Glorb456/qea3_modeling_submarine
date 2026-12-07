@@ -93,12 +93,12 @@ function z_list = z_path_prediction(z0, solenoid_and_pump_on_list, p)
         velocity = velocity + findZdotdot(solenoid_and_pump_on_list(i), velocity, p);
         z_list(i) = z_list(i-1) + velocity;
     end
-    print(z_list)
 end
 
 % first row represents if the solenoid is on (1) or off (0)
 % second row represents if the pump is on (1) or off (0)
 submerge_then_resurface = [1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0;...
-                           0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1]
-z_path_prediction(2, submerge_then_resurface, p);
-% print(z_list)
+                           0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1];
+zlist = fixed_mass_path(2, 14, p);
+test_visualization(zlist)
+zlist
