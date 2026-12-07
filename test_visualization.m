@@ -1,0 +1,15 @@
+
+function [] = test_visualization(pts)
+    figure;
+    for k = 1:numel(pts)
+        cla;                  % clear the previous frame
+        hold on;
+        visualize_sub(pts(k));   % your existing function, one point at a time
+        xlim([-5,5])
+        ylim([-5,5])
+        drawnow;
+        pause(0.1);           % playback speed
+    end
+end 
+
+% tests pts: [0 0.5 1 1.5 2 2.5 3 2.5 2.5 2 2 1.5 1.5 1 1 0 0 0 -1 -1 -1 -1];   % your 1D vector of points
