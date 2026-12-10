@@ -4,9 +4,10 @@ function [] = test_visualization(pts)
     for k = 1:numel(pts)
         cla;                  % clear the previous frame
         hold on;
+        set(gca, 'Color', [0 0 .2])
         visualize_sub(pts(k));   % your existing function, one point at a time
-        xlim([-5,5])
-        ylim([-2,0])
+        xlim([-2,2])
+        ylim([-min(pts)-5,max(pts)+5])
         drawnow;
         pause(0.1);           % playback speed
     end
