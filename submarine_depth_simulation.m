@@ -39,22 +39,28 @@ plot(pump_flow_rate_per_depth(:,2), pump_flow_rate_per_depth(:,1), 'o');
 function Zdotdot = findZdotdot(mass, velocity, p)
     gravity = mass * p.g;
     buoyancy = -p.density_water * p.volume_submarine * p.g;
-    endcap_drag = -0.5 * p.c_d_endcaps * p.density_water * ...
+
+    endcap_drag = - 0.5 *sign(velocity)* p.c_d_endcaps * p.density_water * ...
         velocity^2 * p.A_c_endcap;
-    body_drag = -0.5 * p.c_d_sub_body * p.density_water * ...
+    body_drag = - 0.5 *sign(velocity)* p.c_d_sub_body * p.density_water * ...
         velocity^2 * p.A_c_sub_body;
 
     Zdotdot = (gravity + buoyancy + endcap_drag + body_drag) / mass;
 end
 
 function z_list = fixed_mass_path(z0, mass, p)
-    z_list = ones(10, 1);
+    z_list = zeros(1, 10);
     velocity = 0;
-    z_list(1) = z0;
-
-    for i = 2:10
-        velocity = velocity + findZdotdot(mass, velocity, p);
-        z_list(i) = z_list(i-1) + velocity;
+    z_list(1,1) = z0;
+    % i = tenth of a second
+    for i = 2:100
+        velocity = velocity + findZdotdot(mass, velocity, p)/10;
+        findZdotdot(mass, velocity, p);
+        z_list(1,i) = z_list(1,i-1) + velocity;
+        if z_list(1,i) <= 0
+            z_list(1,i) = 0;
+            break % ends loop if the submarine reaches the surface
+        end
     end
 end
 
